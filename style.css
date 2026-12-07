@@ -300,3 +300,394 @@ position: relative;
    transition-duration: 3s;
 }
 
+/* Responsive layout */
+*{
+    box-sizing: border-box;
+}
+
+body{
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: #1F1F1F;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navarea{
+    height: 64px;
+    min-height: 64px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(12px, 2vw, 28px);
+    padding: 8px clamp(12px, 2vw, 28px);
+}
+
+.logo{
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+}
+
+.home{
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+}
+
+.home img{
+    width: 24px;
+    height: 24px;
+}
+
+.navoption{
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.search-option{
+    width: min(100%, 520px);
+    min-height: 44px;
+}
+
+.search-option input{
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.otheroption{
+    height: auto;
+    flex: 0 0 auto;
+    gap: clamp(6px, 1vw, 14px);
+}
+
+.install,
+.explore{
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: clamp(12px, 1vw, 15px);
+    white-space: nowrap;
+}
+
+.container{
+    width: 100%;
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.left{
+    display: flex;
+    flex: 0 0 clamp(230px, 25vw, 340px);
+    flex-direction: column;
+    min-height: 0;
+}
+
+.library{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    height: auto;
+    padding: 20px 12px 12px;
+}
+
+.songlist{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.ul{
+    height: auto;
+    list-style: none;
+}
+
+.li{
+    min-height: 52px;
+    height: auto;
+    margin: 8px 0;
+    padding: 10px 48px 10px 12px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.footer{
+    flex: 0 0 auto;
+    padding: 8px 4px 12px;
+    font-size: 12px;
+}
+
+.linksonerow,
+.linkssecrow{
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 8px 4px;
+    margin-top: 0;
+}
+
+.linksonerow a,
+.linkssecrow a{
+    font-size: 12px;
+}
+
+.right{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    padding: clamp(16px, 2vw, 28px);
+}
+
+.heading{
+    font-size: clamp(24px, 3vw, 35px);
+}
+
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+    align-content: start;
+    gap: clamp(10px, 1.5vw, 20px);
+    padding: 12px 0 20px;
+}
+
+.card{
+    width: auto;
+    height: auto;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.image1{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.info{
+    width: 100%;
+    height: auto;
+    min-height: 58px;
+    justify-content: flex-start;
+    padding: 12px 2px 4px;
+}
+
+.innerinfo{
+    min-width: 0;
+    font-size: 14px;
+}
+
+.song-name,
+.artist-name{
+    overflow-wrap: anywhere;
+}
+
+.artist-name{
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.playbutton{
+    right: 16px;
+    bottom: 76px;
+    visibility: visible;
+    opacity: 0;
+}
+
+.card:hover .playbutton,
+.card:focus-within .playbutton{
+    opacity: 1;
+}
+
+.playarea{
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    flex: 0 0 64px;
+    height: 64px;
+    margin-top: auto;
+    background-color: #282828;
+    opacity: 1;
+}
+
+.playbtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.playbtn img{
+    width: 24px;
+    height: 24px;
+}
+
+.seekbar{
+    left: 0;
+    height: 4px;
+    border: 0;
+    background-color: #666;
+}
+
+.circle{
+    top: -5px;
+    transform: none;
+}
+
+@media (max-width: 900px){
+    .left{
+        flex-basis: 220px;
+    }
+
+    .otheroption .install,
+    .otheroption img{
+        display: none;
+    }
+
+    .card-container{
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    }
+}
+
+@media (max-width: 640px){
+    .navarea{
+        gap: 10px;
+        padding: 8px 12px;
+    }
+
+    .logo{
+        width: 32px;
+        height: 32px;
+    }
+
+    .home{
+        width: 40px;
+        height: 40px;
+    }
+
+    .otheroption .explore{
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .container{
+        display: flex;
+        height: auto;
+        min-height: calc(100vh - 64px);
+        min-height: calc(100dvh - 64px);
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .left{
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 8px 12px 0;
+        background-color: #1F1F1F;
+    }
+
+    .library{
+        flex: 0 0 auto;
+        max-height: 230px;
+        padding: 14px 12px 8px;
+    }
+
+    .library > p{
+        margin-bottom: 4px;
+        font-size: 17px;
+    }
+
+    .songlist{
+        overflow-y: auto;
+    }
+
+    .li{
+        min-height: 44px;
+        margin: 6px 0;
+        font-size: 14px;
+    }
+
+    .visible{
+        visibility: visible;
+    }
+
+    .footer{
+        display: block;
+        padding: 6px 4px 10px;
+    }
+
+    .right{
+        flex: 1;
+        width: 100%;
+        overflow: visible;
+        padding: 18px 14px 14px;
+    }
+
+    .heading{
+        font-size: 24px;
+    }
+
+    .card-container{
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .card{
+        padding: 8px;
+    }
+
+    .playbutton{
+        right: 12px;
+        bottom: 68px;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 380px){
+    .navarea{
+        gap: 7px;
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .home{
+        width: 36px;
+        height: 36px;
+    }
+
+    .search-option{
+        padding-left: 8px;
+    }
+
+    .search-option img{
+        width: 22px;
+        height: 22px;
+    }
+
+    .search-option input{
+        font-size: 13px;
+    }
+
+    .otheroption .explore{
+        max-width: 92px;
+        padding: 0 8px;
+        white-space: normal;
+    }
+
+    .card-container{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
